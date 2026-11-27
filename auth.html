@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#080910">
+
+<title>WETU PLAY | Connexion et inscription</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+/* =========================
+   WETU DESIGN SYSTEM
+========================= */
+
+:root {
+    --bg: #080910;
+    --panel: #111522;
+    --panel2: #171d2b;
+    --red: #f01852;
+    --red2: #ff4774;
+    --gold: #e9bd69;
+    --text: #f8f9fc;
+    --muted: #a4abba;
+    --line: rgba(255,255,255,.1);
+    --green: #42d69a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background:
+    radial-gradient(
+        ellipse at 15% 10%,
+        rgba(240,24,82,.17),
+        transparent 35%
+    ),
+    radial-gradient(
+        ellipse at 90% 85%,
+        rgba(48,88,170,.13),
+        transparent 35%
+    ),
+    var(--bg);
+
+    color: var(--text);
+    font-family: "DM Sans", sans-serif;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+
+.shell {
+    min-height: 100vh;
+
+    display: grid;
+
+    grid-template-columns:
+    minmax(300px, 1fr)
+    minmax(360px, 520px);
+
+    max-width: 1440px;
+
+    margin: auto;
+    padding: 28px;
+    gap: 30px;
+}
+
+/* =========================
+   BRAND SECTION
+========================= */
+
+.brand-side {
+
+    position: relative;
+
+    overflow: hidden;
+
+    min-height: calc(100vh - 56px);
+
+    border: 1px solid var(--line);
+
+    border-radius: 28px;
+
+    padding: 42px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    background:
+    linear-gradient(
+        110deg,
+        rgba(5,7,14,.95),
+        rgba(5,7,14,.48)
+    ),
+    url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1500&q=85")
+    center/cover;
+}
+
+.brand-side:after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+    linear-gradient(
+        0deg,
+        rgba(5,7,14,.72),
+        transparent 60%
+    );
+
+    pointer-events: none;
+}
+
+.brand-top,
+.brand-copy,
+.brand-bottom {
+
+    position: relative;
+    z-index: 1;
+
+}
+
+.logo {
+
+    font: 800 32px "Space Grotesk";
+
+    letter-spacing: 2px;
+
+}
+
+.logo b {
+    color: var(--red);
+}
+
+.brand-tag {
+
+    font-size: 10px;
+
+    letter-spacing: 5px;
+
+    color: #c3c8d3;
+
+    margin-top: 4px;
+
+}
+
+.brand-copy {
+    max-width: 650px;
+}
+
+.eyebrow {
+
+    display: inline-flex;
+
+    gap: 9px;
+
+    align-items: center;
+
+    padding: 9px 13px;
+
+    border: 1px solid rgba(240,24,82,.45);
+
+    border-radius: 30px;
+
+    background: rgba(240,24,82,.12);
+
+    color: #ff8aa8;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+.brand-copy h1 {
+
+    font: 700 clamp(42px,6vw,82px)/.98 "Space Grotesk";
+
+    letter-spacing: -4px;
+
+    margin: 25px 0;
+
+}
+
+.brand-copy h1 span {
+    color: var(--red);
+}
+
+.brand-copy p {
+
+    max-width: 540px;
+
+    color: #d0d4dd;
+
+    line-height: 1.9;
+
+    font-size: 15px;
+
+}
+
+.brand-bottom {
+
+    display: flex;
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+
+    color: #d2d6df;
+
+    font-size: 11px;
+
+}
+
+.brand-bottom span {
+
+    display: flex;
+
+    gap: 8px;
+
+    align-items: center;
+
+}
+
+.brand-bottom i {
+    color: var(--gold);
+}
+
+/* =========================
+   AUTHENTICATION CARD
+========================= */
+
+.auth-side {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 24px 10px;
+
+}
+
+.auth-card {
+
+    width: 100%;
+
+    max-width: 470px;
+
+    background:
+    linear-gradient(
+        145deg,
+        rgba(20,25,39,.97),
+        rgba(12,15,24,.98)
+    );
+
+    border: 1px solid var(--line);
+
+    border-radius: 25px;
+
+    padding: 34px;
+
+    box-shadow: 0 25px 90px rgba(0,0,0,.4);
+
+}
+
+.mobile-logo {
+    display: none;
+}
+
+/* =========================
+   FORM VIEWS
+========================= */
+
+.form-view {
+    display: none;
+}
+
+.form-view.active {
+
+    display: block;
+
+    animation: appear .3s ease;
+
+}
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading .mini {
+
+    color: var(--red2);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+}
+
+.heading h2 {
+
+    font: 700 29px "Space Grotesk";
+
+    margin: 9px 0;
+
+}
+
+.heading p {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+.field {
+    margin: 16px 0;
+}
+
+.field label {
+
+    display: block;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.input-wrap i.leading {
+
+    position: absolute;
+
+    left: 15px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #8791a4;
+
+}
+
+.input-wrap input {
+
+    width: 100%;
+
+    height: 51px;
+
+    border: 1px solid var(--line);
+
+    border-radius: 12px;
+
+    background: #0b0f19;
+
+    color: white;
+
+    padding: 0 45px 0 43px;
+
+    outline: none;
+
+    transition: .2s;
+
+}
+
+.input-wrap input:focus {
+
+    border-color: var(--red);
+
+    box-shadow:
+    0 0 0 3px rgba(240,24,82,.12);
+
+}
+
+.input-wrap input::placeholder {
+    color: #697386;
+}
+
+.reveal {
+
+    position: absolute;
+
+    right: 13px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    border: 0;
+
+    background: none;
+
+    color: #9ba4b5;
+
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.primary {
+
+    width: 100%;
+
+    height: 52px;
+
+    border: 0;
+
+    border-radius: 12px;
+
+    background:
+    linear-gradient(
+        100deg,
+        var(--red),
+        #c90d45
+    );
+
+    color: white;
+
+    font-weight: 800;
+
+    box-shadow:
+    0 10px 28px rgba(240,24,82,.2);
+
+    transition: .2s;
+
+}
+
+.primary:hover {
+
+    transform: translateY(-2px);
+
+    filter: brightness(1.1);
+
+}
+
+.primary:disabled {
+
+    opacity: .6;
+
+    cursor: wait;
+
+}
+
+.row {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin: 14px 0 20px;
+
+    font-size: 11px;
+
+    color: var(--muted);
+
+}
+
+.check {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+.check input {
+    accent-color: var(--red);
+}
+
+.text-btn {
+
+    border: 0;
+
+    background: none;
+
+    color: #ff7898;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+.text-btn:hover {
+    color: white;
+}
+
+.back {
+
+    border: 0;
+
+    background: none;
+
+    color: #aeb7c8;
+
+    font-size: 12px;
+
+    margin-bottom: 18px;
+
+}
+
+/* =========================
+   SOCIAL LOGIN
+========================= */
+
+.separator {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color: #788194;
+
+    font-size: 10px;
+
+    margin: 22px 0;
+
+}
+
+.separator:before,
+.separator:after {
+
+    content: "";
+
+    height: 1px;
+
+    background: var(--line);
+
+    flex: 1;
+
+}
+
+.social {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+
+}
+
+.social button {
+
+    height: 44px;
+
+    border: 1px solid var(--line);
+
+    background: #171d2b;
+
+    color: #e7eaf0;
+
+    border-radius: 10px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+/* =========================
+   NOTICES
+========================= */
+
+.notice {
+
+    display: none;
+
+    padding: 12px 13px;
+
+    border-radius: 10px;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    margin: 14px 0;
+
+}
+
+.notice.show {
+    display: block;
+}
+
+.notice.error {
+
+    background: rgba(255,75,98,.1);
+
+    border: 1px solid rgba(255,75,98,.3);
+
+    color: #ff9baa;
+
+}
+
+.notice.success {
+
+    background: rgba(66,214,154,.1);
+
+    border: 1px solid rgba(66,214,154,.25);
+
+    color: #8be7bd;
+
+}
+
+.notice.info {
+
+    background: rgba(91,145,255,.1);
+
+    border: 1px solid rgba(91,145,255,.25);
+
+    color: #a9c6ff;
+
+}
+
+/* =========================
+   PASSWORD STRENGTH
+========================= */
+
+.strength {
+
+    height: 4px;
+
+    border-radius: 9px;
+
+    background: #303849;
+
+    margin-top: 8px;
+
+    overflow: hidden;
+
+}
+
+.strength span {
+
+    display: block;
+
+    height: 100%;
+
+    width: 0;
+
+    background: var(--red);
+
+    transition: .2s;
+
+}
+
+.strength-label {
+
+    font-size: 10px;
+
+    color: var(--muted);
+
+    margin-top: 6px;
+
+}
+
+/* =========================
+   PROFILES
+========================= */
+
+.profile-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2,1fr);
+
+    gap: 12px;
+
+    margin: 20px 0;
+
+}
+
+.profile {
+
+    border: 1px solid var(--line);
+
+    border-radius: 14px;
+
+    padding: 18px 10px;
+
+    background: #171d2b;
+
+    color: white;
+
+    text-align: center;
+
+}
+
+.profile:hover,
+.profile.selected {
+
+    border-color: var(--red);
+
+    background: rgba(240,24,82,.1);
+
+}
+
+.profile .face {
+
+    width: 54px;
+
+    height: 54px;
+
+    margin: 0 auto 10px;
+
+    border-radius: 16px;
+
+    display: grid;
+
+    place-items: center;
+
+    font-size: 23px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #63304b,
+        #252d46
+    );
+
+}
+
+.profile strong {
+
+    display: block;
+
+    font-size: 12px;
+
+}
+
+.profile small {
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+}
+
+.demo-label {
+
+    display: inline-block;
+
+    color: var(--gold);
+
+    font-size: 9px;
+
+    letter-spacing: 1.5px;
+
+    border: 1px solid rgba(233,189,105,.3);
+
+    padding: 6px 9px;
+
+    border-radius: 20px;
+
+}
+
+.switch {
+
+    font-size: 12px;
+
+    text-align: center;
+
+    color: var(--muted);
+
+    margin: 22px 0 0;
+
+}
+
+.legal {
+
+    font-size: 10px;
+
+    color: #737d90;
+
+    line-height: 1.6;
+
+    text-align: center;
+
+    margin: 20px 0 0;
+
+}
+
+.legal a {
+    color: #c4cada;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px) {
+
+    .shell {
+
+        display: block;
+
+        padding: 0;
+
+        max-width: 600px;
+
+    }
+
+    .brand-side {
+        display: none;
+    }
+
+    .auth-side {
+
+        min-height: 100vh;
+
+        padding: 22px 15px;
+
+    }
+
+    .auth-card {
+
+        padding: 27px 22px;
+
+    }
+
+    .mobile-logo {
+
+        display: block;
+
+        text-align: center;
+
+        margin-bottom: 28px;
+
+    }
+
+    .mobile-logo .logo {
+        font-size: 27px;
+    }
+
+    .mobile-logo .brand-tag {
+        font-size: 8px;
+    }
+
+}
+
+@media(max-width:390px) {
+
+    .auth-card {
+        padding: 23px 17px;
+    }
+
+    .social {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h2 {
+        font-size: 24px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="shell">
+
+<!-- =========================
+     BRAND PANEL
+========================= -->
+
+<section class="brand-side">
+
+    <div class="brand-top">
+
+        <div class="logo">
+            WETU<b>.</b>
+        </div>
+
+        <div class="brand-tag">
+            MEDIA GROUP
+        </div>
+
+    </div>
+
+    <div class="brand-copy">
+
+        <div class="eyebrow">
+
+            <i class="fa-solid fa-sparkles"></i>
+
+            YOUR WORLD. YOUR STORIES.
+
+        </div>
+
+        <h1>
+
+            ENTERTAINMENT<br>
+
+            BEYOND <span>LIMITS.</span>
+
+        </h1>
+
+        <p>
+
+            Retrouvez le cinéma, les séries,
+            le sport, les documentaires et vos
+            univers préférés dans une expérience
+            audiovisuelle conçue pour vous.
+
+        </p>
+
+    </div>
+
+    <div class="brand-bottom">
+
+        <span>
+            <i class="fa-solid fa-shield-halved"></i>
+            Espace personnel
+        </span>
+
+        <span>
+            <i class="fa-solid fa-mobile-screen"></i>
+            Tous vos écrans
+        </span>
+
+        <span>
+            <i class="fa-solid fa-earth-africa"></i>
+            Une vision africaine
+        </span>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     AUTHENTICATION
+========================= -->
+
+<main class="auth-side">
+
+<div class="auth-card">
+
+    <div class="mobile-logo">
+
+        <div class="logo">
+            WETU<b style="color:var(--red)">.</b>
+        </div>
+
+        <div class="brand-tag">
+            MEDIA GROUP
+        </div>
+
+    </div>
+
+
+<!-- =========================
+     LOGIN
+========================= -->
+
+<section id="loginView" class="form-view active">
+
+    <div class="heading">
+
+        <div class="mini">
+            Bienvenue chez WETU
+        </div>
+
+        <h2>
+            Heureux de vous revoir.
+        </h2>
+
+        <p>
+            Connectez-vous pour retrouver
+            votre univers de divertissement.
+        </p>
+
+    </div>
+
+    <div id="loginNotice" class="notice"></div>
+
+    <form id="loginForm">
+
+        <div class="field">
+
+            <label>Adresse e-mail</label>
+
+            <div class="input-wrap">
+
+                <i class="fa-regular fa-envelope leading"></i>
+
+                <input
+                    id="loginEmail"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="vous@exemple.com"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="field">
+
+            <label>Mot de passe</label>
+
+            <div class="input-wrap">
+
+                <i class="fa-solid fa-lock leading"></i>
+
+                <input
+                    id="loginPassword"
+                    type="password"
+                    autocomplete="current-password"
+                    placeholder="Votre mot de passe"
+                    required
+                >
+
+                <button
+                    class="reveal"
+                    type="button"
+                    data-toggle="loginPassword"
+                >
+                    <i class="fa-regular fa-eye"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="row">
+
+            <label class="check">
+
+                <input
+                    type="checkbox"
+                    id="rememberEmail"
+                >
+
+                Se souvenir de mon e-mail
+
+            </label>
+
+            <button
+                type="button"
+                class="text-btn"
+                onclick="showView('forgotView')"
+            >
+
+                Mot de passe oublié ?
+
+            </button>
+
+        </div>
+
+
+        <button
+            class="primary"
+            type="submit"
+            id="loginSubmit"
+        >
+
+            Se connecter
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </form>
+
+
+    <div class="separator">
+        OU CONTINUER AVEC
+    </div>
+
+
+    <div class="social">
+
+        <button type="button" onclick="socialInfo()">
+
+            <i class="fa-brands fa-google"></i>
+
+            Google
+
+        </button>
+
+        <button type="button" onclick="socialInfo()">
+
+            <i class="fa-brands fa-apple"></i>
+
+            Apple
+
+        </button>
+
+    </div>
+
+
+    <p class="switch">
+
+        Vous n'avez pas encore de compte ?
+
+        <button
+            class="text-btn"
+            onclick="showView('registerView')"
+        >
+
+            Créer un compte
+
+        </button>
+
+    </p>
+
+
+    <p class="legal">
+
+        En continuant, vous acceptez nos
+        <a href="#" onclick="legalInfo(event)">
+            conditions d'utilisation
+        </a>
+        et notre politique de confidentialité.
+
+    </p>
+
+</section>
+
+
+<!-- =========================
+     REGISTER
+========================= -->
+
+<section id="registerView" class="form-view">
+
+    <button
+        class="back"
+        onclick="showView('loginView')"
+    >
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Retour à la connexion
+
+    </button>
+
+
+    <div class="heading">
+
+        <div class="mini">
+            Rejoignez l'expérience
+        </div>
+
+        <h2>
+            Créez votre compte.
+        </h2>
+
+        <p>
+            Quelques informations suffisent
+            pour commencer votre aventure WETU.
+        </p>
+
+    </div>
+
+
+    <div id="registerNotice" class="notice"></div>
+
+
+    <form id="registerForm">
+
+        <div class="field">
+
+            <label>Nom complet</label>
+
+            <div class="input-wrap">
+
+                <i class="fa-regular fa-user leading"></i>
+
+                <input
+                    id="fullName"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="Votre nom complet"
+                    minlength="2"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="field">
+
+            <label>Adresse e-mail</label>
+
+            <div class="input-wrap">
+
+                <i class="fa-regular fa-envelope leading"></i>
+
+                <input
+                    id="registerEmail"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="vous@exemple.com"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="field">
+
+            <label>
+                Téléphone
+                <span style="color:var(--muted)">
+                    (facultatif)
+                </span>
+            </label>
+
+            <div class="input-wrap">
+
+                <i class="fa-solid fa-phone leading"></i>
+
+                <input
+                    id="phone"
+                    type="tel"
+                    autocomplete="tel"
+                    placeholder="+243 ..."
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="field">
+
+            <label>Créer un mot de passe</label>
+
+            <div class="input-wrap">
+
+                <i class="fa-solid fa-lock leading"></i>
+
+                <input
+                    id="registerPassword"
+                    type="password"
+                    autocomplete="new-password"
+                    placeholder="8 caractères minimum"
+                    minlength="8"
+                    required
+                >
+
+                <button
+                    class="reveal"
+                    type="button"
+                    data-toggle="registerPassword"
+                >
+
+                    <i class="fa-regular fa-eye"></i>
+
+                </button>
+
+            </div>
+
+            <div class="strength">
+                <span id="strengthBar"></span>
+            </div>
+
+            <div
+                class="strength-label"
+                id="strengthLabel"
+            >
+                Utilisez au moins 8 caractères.
+            </div>
+
+        </div>
+
+
+        <div class="field">
+
+            <label>Confirmer le mot de passe</label>
+
+            <div class="input-wrap">
+
+                <i class="fa-solid fa-shield-halved leading"></i>
+
+                <input
+                    id="confirmPassword"
+                    type="password"
+                    autocomplete="new-password"
+                    placeholder="Répétez le mot de passe"
+                    required
+                >
+
+                <button
+                    class="reveal"
+                    type="button"
+                    data-toggle="confirmPassword"
+                >
+
+                    <i class="fa-regular fa-eye"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="row">
+
+            <label class="check">
+
+                <input
+                    id="acceptTerms"
+                    type="checkbox"
+                    required
+                >
+
+                J'accepte les conditions d'utilisation.
+
+            </label>
+
+        </div>
+
+
+        <button
+            class="primary"
+            type="submit"
+        >
+
+            Créer mon compte
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </form>
+
+
+    <p class="switch">
+
+        Vous avez déjà un compte ?
+
+        <button
+            class="text-btn"
+            onclick="showView('loginView')"
+        >
+
+            Se connecter
+
+        </button>
+
+    </p>
+
+</section>
+
+
+<!-- =========================
+     PASSWORD RECOVERY
+========================= -->
+
+<section id="forgotView" class="form-view">
+
+    <button
+        class="back"
+        onclick="showView('loginView')"
+    >
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Retour à la connexion
+
+    </button>
+
+
+    <div class="heading">
+
+        <div class="mini">
+            Récupération du compte
+        </div>
+
+        <h2>
+            Mot de passe oublié ?
+        </h2>
+
+        <p>
+
+            Indiquez l'adresse e-mail associée
+            à votre compte. Si le service est connecté,
+            vous recevrez les instructions de réinitialisation.
+
+        </p>
+
+    </div>
+
+
+    <div id="forgotNotice" class="notice"></div>
+
+
+    <form id="forgotForm">
+
+        <div class="field">
+
+            <label>Adresse e-mail</label>
+
+            <div class="input-wrap">
+
+                <i class="fa-regular fa-envelope leading"></i>
+
+                <input
+                    id="forgotEmail"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="vous@exemple.com"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+
+        <button class="primary" type="submit">
+
+            Envoyer les instructions
+
+            <i class="fa-solid fa-paper-plane"></i>
+
+        </button>
+
+    </form>
+
+
+    <p class="legal">
+
+        Pour votre sécurité, cette page ne révèle pas
+        si une adresse e-mail possède un compte.
+
+    </p>
+
+</section>
+
+
+<!-- =========================
+     USER PROFILES
+========================= -->
+
+<section id="profilesView" class="form-view">
+
+    <div class="heading">
+
+        <div class="mini">
+            Votre espace WETU
+        </div>
+
+        <h2>
+            Qui regarde aujourd'hui ?
+        </h2>
+
+        <p>
+            Choisissez un profil pour personnaliser
+            votre expérience.
+        </p>
+
+    </div>
+
+
+    <div class="demo-label" id="profileMode">
+        APERÇU DE DÉMONSTRATION
+    </div>
+
+
+    <div id="profileNotice" class="notice"></div>
+
+
+    <div class="profile-grid">
+
+        <button
+            class="profile"
+            onclick="selectProfile(this,'Principal')"
+        >
+
+            <span class="face">
+                <i class="fa-solid fa-user"></i>
+            </span>
+
+            <strong>Principal</strong>
+
+            <small>Votre profil</small>
+
+        </button>
+
+
+        <button
+            class="profile"
+            onclick="selectProfile(this,'Jeunesse')"
+        >
+
+            <span class="face">
+                <i class="fa-solid fa-star"></i>
+            </span>
+
+            <strong>Jeunesse</strong>
+
+            <small>Contenus adaptés</small>
+
+        </button>
+
+
+        <button
+            class="profile"
+            onclick="selectProfile(this,'Famille')"
+        >
+
+            <span class="face">
+                <i class="fa-solid fa-people-group"></i>
+            </span>
+
+            <strong>Famille</strong>
+
+            <small>Pour tous</small>
+
+        </button>
+
+
+        <button
+            class="profile"
+            onclick="selectProfile(this,'Invité')"
+        >
+
+            <span class="face">
+                <i class="fa-solid fa-user-astronaut"></i>
+            </span>
+
+            <strong>Invité</strong>
+
+            <small>Profil temporaire</small>
+
+        </button>
+
+    </div>
+
+
+    <button
+        class="primary"
+        onclick="enterWetu()"
+    >
+
+        Continuer
+
+        <i class="fa-solid fa-arrow-right"></i>
+
+    </button>
+
+
+    <p class="switch">
+
+        <button
+            class="text-btn"
+            onclick="signOutDemo()"
+        >
+
+            Se déconnecter
+
+        </button>
+
+    </p>
+
+</section>
+
+
+<div
+    id="globalNotice"
+    class="notice info show"
+>
+
+    Mode maquette : l'interface est prête,
+    mais les comptes ne seront réellement créés
+    qu'après connexion au backend WRMS.
+
+</div>
+
+</div>
+
+</main>
+
+</div>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+/*
+CONFIGURATION WRMS
+
+Lorsque le backend sera hébergé,
+remplacer API_BASE par son adresse HTTPS.
+
+Exemple :
+https://api.wetu.com
+
+Ne pas utiliser 127.0.0.1 pour GitHub Pages.
+*/
+
+const API_BASE = "";
+
+const DEMO_MODE = true;
+
+
+/* NAVIGATION */
+
+function showView(id) {
+
+    document.querySelectorAll(".form-view")
+    .forEach(view => {
+        view.classList.remove("active");
+    });
+
+    document.getElementById(id)
+    .classList.add("active");
+
+    document.querySelectorAll(".notice")
+    .forEach(n => {
+
+        if(n.id !== "globalNotice") {
+            n.classList.remove("show");
+        }
+
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* NOTIFICATIONS */
+
+function notice(id,message,type="info") {
+
+    const el = document.getElementById(id);
+
+    el.textContent = message;
+
+    el.className = "notice show " + type;
+
+}
+
+
+/* SOCIAL LOGIN */
+
+function socialInfo() {
+
+    notice(
+        "loginNotice",
+        "La connexion Google et Apple sera activée après configuration OAuth sécurisée dans WRMS.",
+        "info"
+    );
+
+}
+
+
+/* CONDITIONS */
+
+function legalInfo(e) {
+
+    e.preventDefault();
+
+    notice(
+        "loginNotice",
+        "Les conditions et la politique de confidentialité définitives devront être publiées avant l'ouverture au public.",
+        "info"
+    );
+
+}
+
+
+/* AFFICHER / MASQUER MOT DE PASSE */
+
+document.querySelectorAll("[data-toggle]")
+.forEach(btn => {
+
+    btn.addEventListener("click", () => {
+
+        const input = document.getElementById(
+            btn.dataset.toggle
+        );
+
+        input.type =
+        input.type === "password"
+        ? "text"
+        : "password";
+
+        btn.innerHTML =
+        input.type === "password"
+        ? '<i class="fa-regular fa-eye"></i>'
+        : '<i class="fa-regular fa-eye-slash"></i>';
+
+    });
+
+});
+
+
+/* MOT DE PASSE MÉMORISÉ */
+
+const remembered = sessionStorage.getItem("wetu_email");
+
+if(remembered) {
+
+    document.getElementById("loginEmail").value =
+    remembered;
+
+    document.getElementById("rememberEmail").checked =
+    true;
+
+}
+
+
+/* SOLIDITÉ DU MOT DE PASSE */
+
+document.getElementById("registerPassword")
+.addEventListener("input", e => {
+
+    const p = e.target.value;
+
+    let score = 0;
+
+    if(p.length >= 8) score++;
+
+    if(/[A-Z]/.test(p) && /[a-z]/.test(p)) score++;
+
+    if(/[0-9]/.test(p)) score++;
+
+    if(/[^A-Za-z0-9]/.test(p)) score++;
+
+    const labels = [
+        "Très faible",
+        "Faible",
+        "Moyen",
+        "Bon",
+        "Fort"
+    ];
+
+    document.getElementById("strengthBar")
+    .style.width = (score * 25) + "%";
+
+    document.getElementById("strengthLabel")
+    .textContent =
+    labels[score] +
+    " — ajoutez lettres, chiffres et symboles.";
+
+});
+
+
+/* COMMUNICATION AVEC WRMS */
+
+async function apiRequest(path,payload) {
+
+    const response = await fetch(
+        API_BASE + path,
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            credentials: "include",
+
+            body: JSON.stringify(payload)
+        }
+    );
+
+    const data = await response.json()
+    .catch(() => ({
+        detail: "Réponse serveur illisible"
+    }));
+
+    if(!response.ok) {
+        throw new Error(
+            data.detail || "Une erreur est survenue."
+        );
+    }
+
+    return data;
+
+}
+
+
+/* CONNEXION */
+
+document.getElementById("loginForm")
+.addEventListener("submit", async e => {
+
+    e.preventDefault();
+
+    const email =
+    document.getElementById("loginEmail").value.trim();
+
+    const password =
+    document.getElementById("loginPassword").value;
+
+    if(
+        document.getElementById("rememberEmail").checked
+    ) {
+
+        sessionStorage.setItem("wetu_email",email);
+
+    } else {
+
+        sessionStorage.removeItem("wetu_email");
+
+    }
+
+    const btn = document.getElementById("loginSubmit");
+
+    btn.disabled = true;
+
+    try {
+
+        if(DEMO_MODE) {
+
+            if(password.length < 8) {
+
+                throw new Error(
+                    "Pour cette démonstration, saisissez un mot de passe d'au moins 8 caractères."
+                );
+
+            }
+
+            sessionStorage.setItem(
+                "wetu_demo_name",
+                email.split("@")[0]
+            );
+
+            document.getElementById("profileMode")
+            .textContent =
+            "MODE DÉMONSTRATION — AUCUN COMPTE RÉEL";
+
+            showView("profilesView");
+
+            notice(
+                "profileNotice",
+                "Connexion simulée. Aucun compte réel n'a été authentifié.",
+                "info"
+            );
+
+        } else {
+
+            await apiRequest(
+                "/api/v1/auth/login",
+                {
+                    email,
+                    password
+                }
+            );
+
+            showView("profilesView");
+
+        }
+
+    } catch(err) {
+
+        notice(
+            "loginNotice",
+            err.message,
+            "error"
+        );
+
+    } finally {
+
+        btn.disabled = false;
+
+    }
+
+});
+
+
+/* INSCRIPTION */
+
+document.getElementById("registerForm")
+.addEventListener("submit", async e => {
+
+    e.preventDefault();
+
+    const password =
+    document.getElementById("registerPassword").value;
+
+    const confirm =
+    document.getElementById("confirmPassword").value;
+
+    if(password !== confirm) {
+
+        notice(
+            "registerNotice",
+            "Les deux mots de passe ne correspondent pas.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    if(password.length < 8) {
+
+        notice(
+            "registerNotice",
+            "Le mot de passe doit contenir au moins 8 caractères.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    const payload = {
+
+        full_name:
+        document.getElementById("fullName").value.trim(),
+
+        email:
+        document.getElementById("registerEmail").value.trim(),
+
+        phone:
+        document.getElementById("phone").value.trim() || null,
+
+        password
+
+    };
+
+    try {
+
+        if(DEMO_MODE) {
+
+            notice(
+                "registerNotice",
+                "Formulaire validé. La création réelle du compte attend le backend WRMS. Aucun mot de passe n'a été enregistré.",
+                "info"
+            );
+
+        } else {
+
+            await apiRequest(
+                "/api/v1/auth/register",
+                payload
+            );
+
+            notice(
+                "registerNotice",
+                "Compte créé. Vérifiez votre adresse e-mail pour confirmer votre inscription.",
+                "success"
+            );
+
+        }
+
+    } catch(err) {
+
+        notice(
+            "registerNotice",
+            err.message,
+            "error"
+        );
+
+    }
+
+});
+
+
+/* RÉCUPÉRATION DU MOT DE PASSE */
+
+document.getElementById("forgotForm")
+.addEventListener("submit", async e => {
+
+    e.preventDefault();
+
+    const email =
+    document.getElementById("forgotEmail").value.trim();
+
+    try {
+
+        if(DEMO_MODE) {
+
+            notice(
+                "forgotNotice",
+                "Démonstration : la demande est validée visuellement. L'envoi réel d'un e-mail sera ajouté au backend WRMS.",
+                "info"
+            );
+
+        } else {
+
+            await apiRequest(
+                "/api/v1/auth/forgot-password",
+                { email }
+            );
+
+            notice(
+                "forgotNotice",
+                "Si un compte correspond à cette adresse, les instructions ont été envoyées.",
+                "success"
+            );
+
+        }
+
+    } catch(err) {
+
+        notice(
+            "forgotNotice",
+            err.message,
+            "error"
+        );
+
+    }
+
+});
+
+
+/* PROFILS UTILISATEURS */
+
+let chosenProfile = "Principal";
+
+function selectProfile(button,name) {
+
+    document.querySelectorAll(".profile")
+    .forEach(p => {
+        p.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+
+    chosenProfile = name;
+
+}
+
+
+function enterWetu() {
+
+    notice(
+        "profileNotice",
+        "Profil « " + chosenProfile +
+        " » sélectionné. L'écran d'accueil sera relié à WETU Play lors de l'intégration.",
+        "success"
+    );
+
+}
+
+
+/* DÉCONNEXION */
+
+function signOutDemo() {
+
+    sessionStorage.removeItem("wetu_demo_name");
+
+    sessionStorage.removeItem("wetu_access_ready");
+
+    showView("loginView");
+
+}
+
+</script>
+
+</body>
+</html>
