@@ -832,7 +832,123 @@ button {
 
     color: var(--gold);
 
-  <body>
+    font-size: 9px;
+
+    letter-spacing: 1.5px;
+
+    border: 1px solid rgba(233,189,105,.3);
+
+    padding: 6px 9px;
+
+    border-radius: 20px;
+
+}
+
+.switch {
+
+    font-size: 12px;
+
+    text-align: center;
+
+    color: var(--muted);
+
+    margin: 22px 0 0;
+
+}
+
+.legal {
+
+    font-size: 10px;
+
+    color: #737d90;
+
+    line-height: 1.6;
+
+    text-align: center;
+
+    margin: 20px 0 0;
+
+}
+
+.legal a {
+    color: #c4cada;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px) {
+
+    .shell {
+
+        display: block;
+
+        padding: 0;
+
+        max-width: 600px;
+
+    }
+
+    .brand-side {
+        display: none;
+    }
+
+    .auth-side {
+
+        min-height: 100vh;
+
+        padding: 22px 15px;
+
+    }
+
+    .auth-card {
+
+        padding: 27px 22px;
+
+    }
+
+    .mobile-logo {
+
+        display: block;
+
+        text-align: center;
+
+        margin-bottom: 28px;
+
+    }
+
+    .mobile-logo .logo {
+        font-size: 27px;
+    }
+
+    .mobile-logo .brand-tag {
+        font-size: 8px;
+    }
+
+}
+
+@media(max-width:390px) {
+
+    .auth-card {
+        padding: 23px 17px;
+    }
+
+    .social {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h2 {
+        font-size: 24px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
 
 <div class="shell">
 
@@ -1131,6 +1247,7 @@ button {
     >
 
         <i class="fa-solid fa-arrow-left"></i>
+
         Retour à la connexion
 
     </button>
@@ -1430,7 +1547,8 @@ button {
 
         Pour votre sécurité, cette page ne révèle pas
         si une adresse e-mail possède un compte.
-       </p>
+
+    </p>
 
 </section>
 
@@ -1749,7 +1867,9 @@ document.getElementById("registerPassword")
     " — ajoutez lettres, chiffres et symboles.";
 
 });
-   /* COMMUNICATION AVEC WRMS */
+
+
+/* COMMUNICATION AVEC WRMS */
 
 async function apiRequest(path,payload) {
 
